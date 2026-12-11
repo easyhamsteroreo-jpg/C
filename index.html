@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#090b0f">
+<title>ПриватБанк · Smart POS 2026</title>
+<style>
+*{box-sizing:border-box;-webkit-box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+html,body{margin:0;height:100%;overflow:hidden;font-family:-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;touch-action:manipulation;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+body{background:#090b0f;background:-webkit-radial-gradient(50% 28%,ellipse farthest-corner,#1c2420 0%,#090b0f 78%);background:radial-gradient(880px 600px at 50% 28%,#1c2420 0%,#090b0f 78%)}
+#stage{position:absolute;width:320px;height:480px;left:0;top:0;-webkit-transform-origin:0 0;transform-origin:0 0;-webkit-perspective:1200px;perspective:1200px}
+
+/* ===== Верхняя кнопка переворота ===== */
+#flipbtn{position:absolute;left:96px;top:8px;width:128px;height:28px;border-radius:14px;border:0;color:#d6dbe4;font:600 11px -apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;
+ background:rgba(255,255,255,.09);-webkit-box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);cursor:pointer;z-index:10;outline:none;-webkit-appearance:none}
+#flipbtn:active{-webkit-transform:scale(.96);transform:scale(.96)}
+
+/* ===== Безрамочный сенсорный корпус 2026 ===== */
+#rot{position:absolute;left:10px;top:42px;width:300px;height:434px;-webkit-transition:-webkit-transform .7s cubic-bezier(.3,.7,.2,1);transition:transform .7s cubic-bezier(.3,.7,.2,1)}
+#rot.flip{-webkit-transform:rotateY(180deg);transform:rotateY(180deg)}
+
+#term{position:absolute;left:0;top:0;width:300px;height:434px;border-radius:36px;
+ background:#171a1e;background:-webkit-linear-gradient(300deg,#292e36 0%,#171a1e 48%,#0e1013 100%);background:linear-gradient(150deg,#292e36 0%,#171a1e 48%,#0e1013 100%);
+ border:1px solid rgba(255,255,255,.1);
+ -webkit-box-shadow:0 34px 56px -12px rgba(0,0,0,.85),0 10px 20px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.2),inset 0 -3px 8px rgba(0,0,0,.6);
+ box-shadow:0 34px 56px -12px rgba(0,0,0,.85),0 10px 20px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.2),inset 0 -3px 8px rgba(0,0,0,.6)}
+
+/* Верхний козырёк ПриватБанка + NFC */
+#nfc-visor{position:absolute;left:18px;right:18px;top:8px;height:30px;border-radius:22px 22px 10px 10px;
+ background:#101316;background:-webkit-linear-gradient(#1d2228,#0e1013);background:linear-gradient(#1d2228,#0e1013);
+ border:1px solid rgba(255,255,255,.07);-webkit-box-shadow:inset 0 1px 2px rgba(0,0,0,.85);box-shadow:inset 0 1px 2px rgba(0,0,0,.85)}
+
+#pb-badge{position:absolute;left:10px;top:5px;height:18px;line-height:18px;padding:0 8px 0 5px;border-radius:9px;background:rgba(117,191,38,.16);border:1px solid rgba(117,191,38,.35)}
+#pb-badge svg{vertical-align:middle;margin-top:-2px;margin-right:4px}
+#pb-badge span{font-size:8.5px;font-weight:700;letter-spacing:.3px;color:#98df4a}
+
+#nfc-zone{position:absolute;left:50%;top:5px;width:36px;height:18px;margin-left:-12px;text-align:center}
+#nfc-zone svg{width:22px;height:17px;opacity:.75}
+
+#leds{position:absolute;right:11px;top:11px;white-space:nowrap}
+.led{display:inline-block;vertical-align:middle;width:5.5px;height:5.5px;border-radius:50%;background:#262a32;-webkit-box-shadow:inset 0 1px 1px rgba(0,0,0,.8);box-shadow:inset 0 1px 1px rgba(0,0,0,.8)}
+.led+.led{margin-left:4px}
+.led.on{background:#75bf26;-webkit-box-shadow:0 0 8px #75bf26;box-shadow:0 0 8px #75bf26}
+.led.err{background:#ff5247;-webkit-box-shadow:0 0 8px #ff5247;box-shadow:0 0 8px #ff5247}
+.led.blink{-webkit-animation:blink .9s infinite;animation:blink .9s infinite}
+@-webkit-keyframes blink{50%{opacity:.2}}
+@keyframes blink{50%{opacity:.2}}
+
+/* ===== Сенсорный дисплей во весь корпус ===== */
+#frame{position:absolute;left:12px;top:42px;width:276px;height:376px;border-radius:26px;background:#040507;padding:4px;
+ -webkit-box-shadow:inset 0 0 0 1px rgba(255,255,255,.11),0 2px 10px rgba(0,0,0,.75);
+ box-shadow:inset 0 0 0 1px rgba(255,255,255,.11),0 2px 10px rgba(0,0,0,.75)}
+#frame:after{content:"";position:absolute;top:4px;left:4px;right:4px;bottom:4px;border-radius:22px;pointer-events:none;
+ background:-webkit-linear-gradient(325deg,rgba(255,255,255,.06) 0%,rgba(255,255,255,0) 35%);background:linear-gradient(125deg,rgba(255,255,255,.06) 0%,rgba(255,255,255,0) 35%)}
+#lcd{position:relative;width:268px;height:368px;border-radius:22px;overflow:hidden;background:#141815;color:#fff}
+
+#model{position:absolute;left:0;right:0;bottom:5px;text-align:center;font-size:6.5px;letter-spacing:2.8px;color:#5f6773;font-weight:700}
+
+/* ===== Статус-бар и нижняя сенсорная панель навигации ===== */
+.sb{position:absolute;left:0;right:0;top:0;height:22px;line-height:22px;font-size:10px;font-weight:600;padding:0 12px;z-index:2}
+.sb-l{float:left;letter-spacing:.2px}
+.sb-r{float:right;opacity:.92}
+.sb-sig{display:inline-block;margin-right:5px;font-size:8.5px;letter-spacing:.8px}
+
+.bd{position:absolute;left:0;right:0;top:22px;bottom:34px;padding:8px 12px 4px;text-align:center}
+.bd.full-bd{bottom:0;padding-bottom:10px}
+
+.nav{position:absolute;left:0;right:0;bottom:0;height:34px;padding:4px 10px;border-top:1px solid rgba(128,128,128,.16);text-align:center}
+.nbtn{display:inline-block;height:25px;line-height:25px;padding:0 11px;margin:0 3px;border-radius:12px;border:0;font-family:inherit;font-size:10px;font-weight:700;cursor:pointer;outline:none;-webkit-appearance:none}
+.nbtn:active{-webkit-transform:scale(.95);transform:scale(.95)}
+
+/* ===== Типографика и компоненты сенсорного интерфейса ===== */
+.ttl{font-size:10px;font-weight:700;letter-spacing:1.3px;height:16px;line-height:16px;position:relative;text-transform:uppercase;margin-bottom:4px}
+.ttl.l{text-align:left;padding-left:2px}
+.ttl .pg{position:absolute;right:2px;top:0;font-size:9px;letter-spacing:.5px;opacity:.8}
+
+.lab{font-size:12px;margin-top:4px}
+.amt{font-size:32px;font-weight:700;margin-top:2px;letter-spacing:-.5px}
+.amt.sm{font-size:20px;margin-top:2px;letter-spacing:-.2px}
+.t1{font-size:15px;font-weight:700;margin-top:8px}
+.t1.s{font-size:13px}
+.t2{font-size:11px;margin-top:4px}
+.ln{font-size:11.5px;margin-top:5px}
+
+/* Сенсорное меню (6 пунктов на экран + листание) */
+.menu{list-style:none;margin:4px 0 0;padding:0}
+.menu li{height:38px;line-height:38px;margin:0 0 6px;padding:0 11px;border-radius:12px;text-align:left;font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;cursor:pointer;position:relative}
+.menu li:active{-webkit-transform:scale(.98);transform:scale(.98)}
+.menu li b{display:inline-block;width:20px;height:20px;line-height:20px;text-align:center;border-radius:7px;font-size:10.5px;margin-right:8px;font-weight:700}
+.menu li .arr{float:right;opacity:.55;font-size:13px}
+
+/* Сенсорная цифровая клавиатура (сумма и ПИН) */
+.tpad{margin-top:8px;font-size:0}
+.trow{margin-bottom:6px;white-space:nowrap}
+.tkey{display:inline-block;vertical-align:top;width:74px;height:42px;line-height:42px;margin:0 3px;border-radius:12px;border:0;font-family:inherit;font-size:19px;font-weight:600;cursor:pointer;outline:none;-webkit-appearance:none}
+.tkey:active{-webkit-transform:scale(.94);transform:scale(.94)}
+.tkey.act{font-size:15px;font-weight:700}
+.tkey.ok-btn{width:234px;height:40px;line-height:40px;margin-top:2px;font-size:13px;font-weight:700;letter-spacing:.5px;text-transform:uppercase}
+
+/* Точки ПИН-кода */
+.pin{margin-top:6px;margin-bottom:6px;font-size:0}
+.pin i{display:inline-block;width:36px;height:38px;line-height:36px;margin:0 5px;border-radius:11px;font-style:normal;font-size:18px;border:1.5px solid #cbd5e1;background:#fff;color:#0f172a}
+
+/* Анимации ожидания и карты */
+.spin{width:38px;height:38px;margin:34px auto 0;border:3.5px solid rgba(128,128,128,.25);border-top-color:#75bf26;border-radius:50%;-webkit-animation:sp .8s linear infinite;animation:sp .8s linear infinite}
+@-webkit-keyframes sp{to{-webkit-transform:rotate(360deg)}}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+.tap-card{display:inline-block;margin:18px auto 6px;padding:12px 16px;border-radius:18px;cursor:pointer;-webkit-animation:tapPulse 1.15s ease-in-out infinite;animation:tapPulse 1.15s ease-in-out infinite}
+@-webkit-keyframes tapPulse{0%,100%{-webkit-transform:scale(1)}50%{-webkit-transform:scale(1.06)}}
+@keyframes tapPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.tap-art{display:block;width:96px;height:62px}
+
+.shake{-webkit-animation:shk .35s;animation:shk .35s}
+@-webkit-keyframes shk{20%{-webkit-transform:translateX(-5px)}40%{-webkit-transform:translateX(5px)}60%{-webkit-transform:translateX(-4px)}80%{-webkit-transform:translateX(3px)}}
+@keyframes shk{20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+
+/* Экран загрузки банка */
+.boot{position:absolute;top:0;left:0;right:0;bottom:0;text-align:center;z-index:5}
+.boot .logo-box{margin:86px auto 0;display:inline-block}
+.boot .bl{margin-top:14px;font-size:24px;font-weight:800;letter-spacing:-.3px}
+.boot .bs{margin-top:6px;font-size:11px;opacity:.85}
+.boot .ver{position:absolute;left:0;right:0;bottom:34px;font-size:9px;opacity:.65;letter-spacing:.5px}
+.boot .bar{position:absolute;left:50px;right:50px;bottom:20px;height:5px;border-radius:3px;background:rgba(255,255,255,.22);overflow:hidden}
+.boot .bar i{display:block;height:100%;width:0;background:#fff;border-radius:3px;-webkit-animation:bar 2.1s linear forwards;animation:bar 2.1s linear forwards}
+@-webkit-keyframes bar{to{width:100%}}
+@keyframes bar{to{width:100%}}
+
+/* Экран блокировки / ожидания */
+.home{position:absolute;top:0;left:0;right:0;bottom:0;text-align:center;z-index:3;cursor:pointer}
+.home .hc{margin-top:68px;font-size:46px;font-weight:700;letter-spacing:-1px}
+.home .bd-date{font-size:13px;opacity:.85;margin-top:4px}
+.home .bl-tag{display:inline-block;margin-top:24px;padding:6px 16px;border-radius:16px;background:rgba(255,255,255,.14);font-size:13px;font-weight:700}
+.home .hh{position:absolute;left:0;right:0;bottom:22px;font-size:11px;opacity:.85}
+
+/* Visa анимация */
+.visa{position:absolute;top:0;left:0;right:0;bottom:0;background:#fff;z-index:4}
+.visa .vt{position:absolute;left:0;right:0;top:152px;text-align:center;font:italic 900 48px/52px "Arial Black",Arial,Helvetica,sans-serif;letter-spacing:-1px;color:#1a1f71;opacity:0;-webkit-animation:vt 1.9s ease forwards;animation:vt 1.9s ease forwards}
+@-webkit-keyframes vt{0%{opacity:0;-webkit-transform:scale(.8)}20%{opacity:1;-webkit-transform:scale(1)}58%{opacity:1;-webkit-transform:scale(1)}100%{opacity:0;-webkit-transform:scale(.3)}}
+@keyframes vt{0%{opacity:0;transform:scale(.8)}20%{opacity:1;transform:scale(1)}58%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.3)}}
+.visa .vc{position:absolute;left:92px;top:142px;width:84px;height:84px;-webkit-transform:scale(0);transform:scale(0);-webkit-animation:vc .6s ease 1.25s forwards;animation:vc .6s ease 1.25s forwards}
+@-webkit-keyframes vc{0%{-webkit-transform:scale(0)}65%{-webkit-transform:scale(1.12)}100%{-webkit-transform:scale(1)}}
+@keyframes vc{0%{transform:scale(0)}65%{transform:scale(1.12)}100%{transform:scale(1)}}
+.visa .vc polyline{stroke-dasharray:60;stroke-dashoffset:60;-webkit-animation:vk .45s ease 1.75s forwards;animation:vk .45s ease 1.75s forwards}
+@-webkit-keyframes vk{to{stroke-dashoffset:0}}
+@keyframes vk{to{stroke-dashoffset:0}}
+
+/* =========================================================
+   СЕНСОРНЫЕ СКИНЫ 5 БАНКОВ (БЕЗ CSS-ПЕРЕМЕННЫХ)
+   ========================================================= */
+
+/* 1. ПРИВАТБАНК (основной терминал) */
+#lcd.sk-privat{background:#161b17;background:-webkit-linear-gradient(#1f2620,#121613);background:linear-gradient(#1f2620,#121613);color:#f3f7f2}
+#lcd.sk-privat .sb{background:#0f1310;color:#9ed952;border-bottom:1px solid rgba(117,191,38,.25)}
+#lcd.sk-privat .boot,#lcd.sk-privat .home{background:#161b17;background:-webkit-linear-gradient(145deg,#212b22,#101411);background:linear-gradient(145deg,#212b22,#101411);color:#fff}
+#lcd.sk-privat .boot .bar{background:rgba(117,191,38,.2)}
+#lcd.sk-privat .boot .bar i{background:#75bf26}
+#lcd.sk-privat .ttl,#lcd.sk-privat .tap-art{color:#86d432}
+#lcd.sk-privat .lab,#lcd.sk-privat .t2,#lcd.sk-privat .ln{color:#9aa89b}
+#lcd.sk-privat .menu li{background:rgba(255,255,255,.06);color:#edf3ed;border:1px solid rgba(255,255,255,.06)}
+#lcd.sk-privat .menu li b{background:rgba(134,212,50,.2);color:#86d432}
+#lcd.sk-privat .menu li:active{background:#75bf26;color:#0f1708}
+#lcd.sk-privat .tkey{background:#242c25;color:#f3f7f2;border:1px solid rgba(255,255,255,.08)}
+#lcd.sk-privat .tkey.act{background:#313b32;color:#b8c7b9}
+#lcd.sk-privat .tkey.ok-btn{background:#75bf26;color:#0f1708;border:0}
+#lcd.sk-privat .nbtn{background:rgba(255,255,255,.08);color:#d7e3d8}
+#lcd.sk-privat .pin i{border-color:#3a473b;background:#222923;color:#fff}
+#lcd.sk-privat .spin{border-color:rgba(134,212,50,.22);border-top-color:#86d432}
+#lcd.sk-privat .ok{color:#75bf26}#lcd.sk-privat .bad{color:#ff5c5c}#lcd.sk-privat .warn{color:#f5b82e}
+
+/* 2. MONOBANK */
+#lcd.sk-mono{background:#09090b;color:#ffffff}
+#lcd.sk-mono .sb{background:#000000;color:#a1a1aa;border-bottom:1px solid #27272a}
+#lcd.sk-mono .boot,#lcd.sk-mono .home{background:#000000;color:#ffffff}
+#lcd.sk-mono .boot .bar{background:#27272a}
+#lcd.sk-mono .boot .bar i{background:#fa5252}
+#lcd.sk-mono .ttl,#lcd.sk-mono .tap-art{color:#fa5252}
+#lcd.sk-mono .lab,#lcd.sk-mono .t2,#lcd.sk-mono .ln{color:#a1a1aa}
+#lcd.sk-mono .menu li{background:#18181b;color:#f4f4f5;border:1px solid #27272a}
+#lcd.sk-mono .menu li b{background:#27272a;color:#a1a1aa}
+#lcd.sk-mono .menu li:active{background:#ffffff;color:#09090b}
+#lcd.sk-mono .tkey{background:#18181b;color:#ffffff;border:1px solid #27272a}
+#lcd.sk-mono .tkey.act{background:#27272a;color:#d4d4d8}
+#lcd.sk-mono .tkey.ok-btn{background:#ffffff;color:#09090b;border:0}
+#lcd.sk-mono .nbtn{background:#18181b;color:#e4e4e7}
+#lcd.sk-mono .pin i{border-color:#3f3f46;background:#18181b;color:#ffffff}
+#lcd.sk-mono .spin{border-color:#27272a;border-top-color:#fa5252}
+#lcd.sk-mono .ok{color:#4ade80}#lcd.sk-mono .bad{color:#fa5252}#lcd.sk-mono .warn{color:#fbbf24}
+
+/* 3. ОЩАДБАНК */
+#lcd.sk-oschad{background:#f2f8f5;background:-webkit-linear-gradient(#ffffff,#e6f2ec);background:linear-gradient(#ffffff,#e6f2ec);color:#0d261b}
+#lcd.sk-oschad .sb{background:#00994c;color:#ffffff}
+#lcd.sk-oschad .boot,#lcd.sk-oschad .home{background:#00994c;background:-webkit-linear-gradient(145deg,#00b359,#007a3d);background:linear-gradient(145deg,#00b359,#007a3d);color:#ffffff}
+#lcd.sk-oschad .ttl,#lcd.sk-oschad .tap-art{color:#00994c}
+#lcd.sk-oschad .lab,#lcd.sk-oschad .t2,#lcd.sk-oschad .ln{color:#4e6e5e}
+#lcd.sk-oschad .menu li{background:#ffffff;color:#0d261b;border:1px solid #d5e6dd}
+#lcd.sk-oschad .menu li b{background:#e3f2ea;color:#00994c}
+#lcd.sk-oschad .menu li:active{background:#00994c;color:#ffffff}
+#lcd.sk-oschad .tkey{background:#ffffff;color:#0d261b;border:1px solid #cde0d6}
+#lcd.sk-oschad .tkey.act{background:#e2efe8;color:#007a3d}
+#lcd.sk-oschad .tkey.ok-btn{background:#00994c;color:#ffffff;border:0}
+#lcd.sk-oschad .nbtn{background:#e2efe8;color:#0d261b}
+#lcd.sk-oschad .pin i{border-color:#b8d4c5;background:#ffffff;color:#0d261b}
+#lcd.sk-oschad .spin{border-color:#cbe0d5;border-top-color:#00994c}
+#lcd.sk-oschad .ok{color:#008a43}#lcd.sk-oschad .bad{color:#d92d20}#lcd.sk-oschad .warn{color:#b57200}
+
+/* 4. АЛЬФА-БАНК */
+#lcd.sk-alfa{background:#f7f8fa;color:#121316}
+#lcd.sk-alfa .sb{background:#ef3124;color:#ffffff}
+#lcd.sk-alfa .boot,#lcd.sk-alfa .home{background:#ef3124;background:-webkit-linear-gradient(145deg,#ff4336,#cc1e12);background:linear-gradient(145deg,#ff4336,#cc1e12);color:#ffffff}
+#lcd.sk-alfa .ttl,#lcd.sk-alfa .tap-art{color:#ef3124}
+#lcd.sk-alfa .lab,#lcd.sk-alfa .t2,#lcd.sk-alfa .ln{color:#666c75}
+#lcd.sk-alfa .menu li{background:#ffffff;color:#121316;border:1px solid #e6e8ec}
+#lcd.sk-alfa .menu li b{background:#fdeaea;color:#ef3124}
+#lcd.sk-alfa .menu li:active{background:#ef3124;color:#ffffff}
+#lcd.sk-alfa .tkey{background:#ffffff;color:#121316;border:1px solid #dfe2e8}
+#lcd.sk-alfa .tkey.act{background:#eceef2;color:#374151}
+#lcd.sk-alfa .tkey.ok-btn{background:#ef3124;color:#ffffff;border:0}
+#lcd.sk-alfa .nbtn{background:#eceef2;color:#121316}
+#lcd.sk-alfa .pin i{border-color:#d8dce3;background:#ffffff;color:#121316}
+#lcd.sk-alfa .spin{border-color:#f3d2cf;border-top-color:#ef3124}
+#lcd.sk-alfa .ok{color:#16a34a}#lcd.sk-alfa .bad{color:#ef3124}#lcd.sk-alfa .warn{color:#c27803}
+
+/* 5. ВТБ БАНК */
+#lcd.sk-vtb{background:#eef4fc;background:-webkit-linear-gradient(#f8fbff,#e2ecfa);background:linear-gradient(#f8fbff,#e2ecfa);color:#0b1d42}
+#lcd.sk-vtb .sb{background:#0a2896;color:#ffffff}
+#lcd.sk-vtb .boot,#lcd.sk-vtb .home{background:#0a2896;background:-webkit-linear-gradient(145deg,#1239c4,#061963);background:linear-gradient(145deg,#1239c4,#061963);color:#ffffff}
+#lcd.sk-vtb .boot .bar i{background:#38bdf8}
+#lcd.sk-vtb .ttl,#lcd.sk-vtb .tap-art{color:#0a2896}
+#lcd.sk-vtb .lab,#lcd.sk-vtb .t2,#lcd.sk-vtb .ln{color:#4b5e85}
+#lcd.sk-vtb .menu li{background:#ffffff;color:#0b1d42;border:1px solid #cddaf0}
+#lcd.sk-vtb .menu li b{background:#e3edfc;color:#0a2896}
+#lcd.sk-vtb .menu li:active{background:#0a2896;color:#ffffff}
+#lcd.sk-vtb .tkey{background:#ffffff;color:#0b1d42;border:1px solid #c5d4ed}
+#lcd.sk-vtb .tkey.act{background:#dce7fa;color:#0a2896}
+#lcd.sk-vtb .tkey.ok-btn{background:#0a2896;color:#ffffff;border:0}
+#lcd.sk-vtb .nbtn{background:#dce7fa;color:#0b1d42}
+#lcd.sk-vtb .pin i{border-color:#bccce8;background:#ffffff;color:#0b1d42}
+#lcd.sk-vtb .spin{border-color:#c9d8f2;border-top-color:#0a2896}
+#lcd.sk-vtb .ok{color:#0a8a3e}#lcd.sk-vtb .bad{color:#d92d20}#lcd.sk-vtb .warn{color:#b57200}
+
+/* ===== Задняя крышка ===== */
+#rot.show-back #term{display:none}
+#rot.show-back #back{display:block}
+#back{position:absolute;top:0;left:0;width:300px;height:434px;display:none;-webkit-transform:rotateY(180deg);transform:rotateY(180deg);border-radius:36px;text-align:center;
+ background:#14171c;background:-webkit-linear-gradient(250deg,#282c35,#14171c);background:linear-gradient(200deg,#282c35,#14171c);border:1px solid rgba(255,255,255,.08);
+ -webkit-box-shadow:0 34px 56px -12px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.15);box-shadow:0 34px 56px -12px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.15)}
+#back:before{content:"";position:absolute;left:20px;right:20px;top:22px;height:86px;border-radius:16px;border:1px solid rgba(255,255,255,.05);background:rgba(0,0,0,.25);pointer-events:none}
+#cam-ring{position:absolute;left:132px;top:46px;width:36px;height:36px;border-radius:50%;background:#0a0c0f;border:2px solid #353b47;-webkit-box-shadow:inset 0 0 8px #000;box-shadow:inset 0 0 8px #000}
+#cam-ring:after{content:"";position:absolute;left:11px;top:11px;width:10px;height:10px;border-radius:50%;background:#1e3a5f}
+#pwr{position:absolute;left:112px;top:172px;width:76px;height:76px;border-radius:50%;border:0;font-size:30px;color:#fff;cursor:pointer;outline:none;-webkit-appearance:none;
+ background:#75bf26;background:-webkit-linear-gradient(#92db3d,#5ea318);background:linear-gradient(#92db3d,#5ea318);-webkit-box-shadow:0 4px 0 #37630a,0 10px 18px rgba(0,0,0,.55),0 0 26px rgba(117,191,38,.35);box-shadow:0 4px 0 #37630a,0 10px 18px rgba(0,0,0,.55),0 0 26px rgba(117,191,38,.35);-webkit-transition:-webkit-transform .08s,background .2s;transition:transform .08s,background .2s}
+#back.off #pwr{background:#c43238;background:-webkit-linear-gradient(#e8545a,#c43238);background:linear-gradient(#e8545a,#c43238);-webkit-box-shadow:0 4px 0 #6b181c,0 10px 18px rgba(0,0,0,.55);box-shadow:0 4px 0 #6b181c,0 10px 18px rgba(0,0,0,.55)}
+#pwr:active{-webkit-transform:translateY(3px);transform:translateY(3px)}
+#back .bl2{position:absolute;left:0;right:0;top:264px;font-size:9px;letter-spacing:2.5px;color:#8e96a4;font-weight:700}
+#bmodel{position:absolute;left:0;right:0;bottom:20px;font-size:7px;letter-spacing:3px;color:#68707d;font-weight:700}
+</style>
+</head>
+<body>
+<div id="stage">
+  <button id="flipbtn">⟲ Перевернути</button>
+  <div id="rot">
+    <div id="term">
+      <div id="nfc-visor">
+        <div id="pb-badge">
+          <svg width="11" height="11" viewBox="0 0 20 20"><rect x="1" y="1" width="18" height="18" rx="4" fill="#75bf26"/><rect x="5" y="5" width="10" height="10" rx="2" fill="#101316"/><rect x="7.5" y="7.5" width="5" height="5" rx="1" fill="#75bf26"/></svg>
+          <span>ПриватБанк</span>
+        </div>
+        <div id="nfc-zone">
+          <svg viewBox="0 0 26 20"><g fill="none" stroke="#a6b0bf" stroke-width="2.2" stroke-linecap="round"><path d="M6 15 Q9 10 6 5"/><path d="M11 17 Q16 10 11 3"/><path d="M16 19 Q23 10 16 1"/></g></svg>
+        </div>
+        <div id="leds"><span class="led"></span><span class="led"></span><span class="led"></span><span class="led"></span></div>
+      </div>
+
+      <div id="frame"><div id="lcd"></div></div>
+      <div id="model">PRIVAT24 SMART POS · 2026</div>
+    </div>
+
+    <div id="back">
+      <div id="cam-ring"></div>
+      <button id="pwr" aria-label="Живлення">⏻</button>
+      <div class="bl2">ЖИВЛЕННЯ</div>
+      <div id="bmodel">PRIVAT24 SMART POS · 2026</div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+var TERMINAL_PIN='2580';
+var LIMIT=2345600; /* 23 456,00 грн или руб в копейках */
+
+var lcd=document.getElementById('lcd'),stage=document.getElementById('stage');
+var leds=document.querySelectorAll('.led');
+var state='BOOT',skin='privat',page=0,cents=0,pin='',timer=null,infoData=null,lastTx=null,sales=[],muted=false,power=true,shiftInfo=null;
+
+/* ---------- Тексты ---------- */
+var T={
+ uk:{menu:'ГОЛОВНЕ МЕНЮ',pay:'ОПЛАТА КАРТКОЮ',enterAmt:'Введіть суму до сплати',next:'ДАЛІ',confirm:'ПІДТВЕРДИТИ',
+  tap:'Прикладіть картку',tapSub:'NFC · Apple Pay · Google Pay · або натисніть на картку',conn:'З\'єднання з банком',wt:'Авторизація операції…',enterPin:'Введіть PIN-код картки',
+  proc:'Обробка платежу…',topup:'Поповніть рахунок картки',topup2:'Очікуємо підтвердження…',
+  okT:'ОПЛАТУ СХВАЛЕНО',failT:'ОПЛАТУ ВІДХИЛЕНО',rPin:'Невірний PIN-код',rFunds:'Недостатньо коштів',
+  toMenu:'В меню',back:'Назад',cancel:'Скасувати',rcptBtn:'Чек',up:'▲ Вгору',down:'▼ Далі',sndBtn:'Звук',
+  auth:'Код авт.',cancelled:'Операцію скасовано',
+  refund:'ПОВЕРНЕННЯ',refundNA:'Повернення заблоковано',refund2:'Зверніться до банку-еквайра',
+  rcpt:'ЕЛЕКТРОННИЙ ЧЕК',noOps:'Операцій немає',noOps2:'Зміна ще порожня',rOk:'СХВАЛЕНО',rBad:'ВІДМОВА',card:'Visa Contactless',reason:'Причина',
+  sndOn:'Звук увімкнено',sndOff:'Звук вимкнено',sound:'ЗВУК ТЕРМІНАЛА',
+  shift:'ЗАКРИТТЯ ЗМІНИ',shiftRun:'Звірка підсумків з банком…',shiftOk:'Сміну закрито',ops:'Операцій',total:'Разом',off:'Вимкнення термінала…',xrep:'X-ЗВІТ ЗА ЗМІНУ',voidT:'СКАСУВАННЯ',voided:'Останній чек скасовано',homeH:'Торкніться екрана, щоб відкрити меню'},
+ ru:{menu:'ГЛАВНОЕ МЕНЮ',pay:'ОПЛАТА КАРТОЙ',enterAmt:'Введите сумму оплаты',next:'ДАЛЕЕ',confirm:'ПОДТВЕРДИТЬ',
+  tap:'Приложите карту',tapSub:'NFC · Mir Pay · СБП · или нажмите на карту',conn:'Связь с банком',wt:'Авторизация операции…',enterPin:'Введите ПИН-код карты',
+  proc:'Обработка платежа…',topup:'Пополните баланс карты',topup2:'Ожидаем подтверждение…',
+  okT:'ОПЛАТА ОДОБРЕНА',failT:'ОПЛАТА ОТКЛОНЕНА',rPin:'Неверный ПИН-код',rFunds:'Недостаточно средств',
+  toMenu:'В меню',back:'Назад',cancel:'Отмена',rcptBtn:'Чек',up:'▲ Вверх',down:'▼ Далее',sndBtn:'Звук',
+  auth:'Код авт.',cancelled:'Операция отменена',
+  refund:'ВОЗВРАТ',refundNA:'Возврат недоступен',refund2:'Обратитесь в банк-эквайер',
+  rcpt:'КАССОВЫЙ ЧЕК',noOps:'Операций нет',noOps2:'Смена пока пустая',rOk:'ОДОБРЕНО',rBad:'ОТКАЗ',card:'Карта Мир / Visa',reason:'Причина',
+  sndOn:'Звук включён',sndOff:'Звук выключен',sound:'ЗВУК ТЕРМИНАЛА',
+  shift:'ЗАКРЫТИЕ СМЕНЫ',shiftRun:'Сверка итогов с банком…',shiftOk:'Смена закрыта',ops:'Операций',total:'Итого',off:'Выключение терминала…',xrep:'X-ОТЧЁТ ЗА СМЕНУ',voidT:'ОТМЕНА ОПЕРАЦИИ',voided:'Последний чек отменён',homeH:'Коснитесь экрана, чтобы открыть меню'}
+};
+
+/* ---------- Конфигурация 5 банков ---------- */
+var SKINS={
+ privat:{
+  lang:'uk',cur:'₴',tz:'local',
+  app:'ПриватБанк · POS',
+  bootTitle:'ПриватБанк',
+  bootSub:'Приват24 Бізнес · Сенсорний POS',
+  ver:'PrivatPOS Touch v26.5',
+  logo:'<svg width="54" height="54" viewBox="0 0 42 42"><rect x="2" y="2" width="38" height="38" rx="10" fill="#75bf26"/><rect x="11" y="11" width="20" height="20" rx="4" fill="#161b17"/><rect x="16" y="16" width="10" height="10" rx="2" fill="#75bf26"/></svg>',
+  menu:[
+    ['Оплата товару','pay'],
+    ['Повернення коштів','refund'],
+    ['Скасування чека','void'],
+    ['Копія чека','copy'],
+    ['Короткий звіт (X)','xrep'],
+    ['Звірка підсумків','shift'],
+    ['Підключити Ощадбанк','oschad'],
+    ['Підключити monobank','mono'],
+    ['Підключити Альфа-Банк','alfa'],
+    ['Підключити ВТБ Банк','vtb']
+  ]
+ },
+ oschad:{
+  lang:'uk',cur:'₴',tz:'local',
+  app:'Ощадбанк · ОщадPay',
+  bootTitle:'Ощадбанк',
+  bootSub:'ОщадPay Smart POS',
+  ver:'OschadPOS Touch 2026',
+  logo:'<svg width="54" height="54" viewBox="0 0 42 42"><circle cx="21" cy="21" r="19" fill="#ffffff"/><circle cx="21" cy="21" r="11" fill="none" stroke="#00994c" stroke-width="5"/><circle cx="21" cy="21" r="3.5" fill="#f5b82e"/></svg>',
+  menu:[
+    ['Оплата товару','pay'],
+    ['Повернення','refund'],
+    ['Відміна операції','void'],
+    ['Копія чека','copy'],
+    ['Короткий звіт (X)','xrep'],
+    ['Звірка підсумків','shift'],
+    ['Підключити ПриватБанк','privat'],
+    ['Підключити monobank','mono'],
+    ['Підключити Альфа-Банк','alfa'],
+    ['Підключити ВТБ Банк','vtb']
+  ]
+ },
+ mono:{
+  lang:'uk',cur:'₴',tz:'local',
+  app:'mono · POS',
+  bootTitle:'monobank',
+  bootSub:'Еквайринг від mono · 2026',
+  ver:'monoPOS Touch v6.4',
+  logo:'<svg width="56" height="56" viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#18181b" stroke="#3f3f46" stroke-width="1.5"/><path d="M13 17 L16 11 L20 15 L24 15 L28 11 L31 17 C33 21 32 29 22 29 C12 29 11 21 13 17 Z" fill="#fff"/><circle cx="18" cy="21" r="1.7" fill="#09090b"/><circle cx="26" cy="21" r="1.7" fill="#09090b"/><path d="M20 24.5 Q22 26.5 24 24.5" fill="none" stroke="#fa5252" stroke-width="1.8" stroke-linecap="round"/></svg>',
+  menu:[
+    ['Оплата','pay'],
+    ['Скасувати останню','void'],
+    ['Чек операції','copy'],
+    ['Підсумок зміни (X)','xrep'],
+    ['Закриття зміни','shift'],
+    ['Підключити ПриватБанк','privat'],
+    ['Підключити Ощадбанк','oschad'],
+    ['Підключити Альфа-Банк','alfa'],
+    ['Підключити ВТБ Банк','vtb']
+  ]
+ },
+ alfa:{
+  lang:'ru',cur:'₽',tz:'msk',
+  app:'Альфа-Банк · POS',
+  bootTitle:'Альфа-Банк',
+  bootSub:'Альфа-POS Эквайринг · МСК',
+  ver:'AlfaPOS Touch 26.0',
+  logo:'<svg width="54" height="54" viewBox="0 0 42 42"><rect x="2" y="2" width="38" height="38" rx="11" fill="#ffffff"/><path d="M21 9 L12 31 H16.5 L18.3 26.2 H23.7 L25.5 31 H30 L21 9 Z M19.6 22.5 L21 18.5 L22.4 22.5 H19.6 Z" fill="#ef3124"/><rect x="12" y="33" width="18" height="2.6" rx="1.3" fill="#ef3124"/></svg>',
+  menu:[
+    ['Оплата','pay'],
+    ['Возврат','refund'],
+    ['Отмена операции','void'],
+    ['Копия чека','copy'],
+    ['Краткий отчёт (X)','xrep'],
+    ['Закрытие смены','shift'],
+    ['Подключить ПриватБанк','privat'],
+    ['Подключить Ощадбанк','oschad'],
+    ['Подключить monobank','mono'],
+    ['Подключить ВТБ Банк','vtb']
+  ]
+ },
+ vtb:{
+  lang:'ru',cur:'₽',tz:'msk',
+  app:'ВТБ Банк · Эквайринг',
+  bootTitle:'ВТБ Банк',
+  bootSub:'ВТБ POS Терминал · МСК',
+  ver:'VTB PayOS Touch 2026',
+  logo:'<svg width="54" height="54" viewBox="0 0 42 42"><rect x="2" y="2" width="38" height="38" rx="11" fill="#ffffff"/><rect x="11" y="13" width="22" height="3.5" rx="1.5" fill="#0a2896"/><rect x="9.5" y="19.2" width="22" height="3.5" rx="1.5" fill="#009fdf"/><rect x="8" y="25.5" width="22" height="3.5" rx="1.5" fill="#0a2896"/></svg>',
+  menu:[
+    ['Оплата','pay'],
+    ['Возврат','refund'],
+    ['Отмена операции','void'],
+    ['Копия чека','copy'],
+    ['Краткий отчёт (X)','xrep'],
+    ['Закрытие смены','shift'],
+    ['Подключить ПриватБанк','privat'],
+    ['Подключить Ощадбанк','oschad'],
+    ['Подключить monobank','mono'],
+    ['Подключить Альфа-Банк','alfa']
+  ]
+ }
+};
+
+/* ---------- Звук ---------- */
+var actx=null;
+function beep(f,d,delay,type){
+  if(muted)return;
+  try{
+    var AC=window.AudioContext||window.webkitAudioContext; if(!AC)return;
+    if(!actx)actx=new AC();
+    if(actx.state==='suspended'&&actx.resume)actx.resume();
+    var t=actx.currentTime+(delay||0),o=actx.createOscillator(),g=actx.createGain();
+    o.type=type||'square';o.frequency.value=f;g.gain.value=0.05;
+    o.connect(g);g.connect(actx.destination);
+    if(o.start)o.start(t);else o.noteOn(t);
+    if(o.stop)o.stop(t+d);else o.noteOff(t+d);
+  }catch(e){}
+}
+
+/* ---------- Утилиты ---------- */
+function fmt(c){
+  var s=(c/100).toFixed(2).split('.');
+  return s[0].replace(/\B(?=(\d{3})+(?!\d))/g,'\u00A0')+','+s[1];
+}
+function cur(){return SKINS[skin].cur;}
+function isDigit(k){return typeof k==='string'&&k.length===1&&k>='0'&&k<='9';}
+function p2(n){return (n<10?'0':'')+n;}
+function nowDate(){
+  var d=new Date();
+  if(SKINS[skin].tz==='msk'){
+    var utc=d.getTime()+(d.getTimezoneOffset()*60000);
+    return new Date(utc+3*3600000);
+  }
+  return d;
+}
+function hhmm(d){d=d||nowDate();return p2(d.getHours())+':'+p2(d.getMinutes());}
+function dmy(d){d=d||nowDate();return p2(d.getDate())+'.'+p2(d.getMonth()+1)+'.'+d.getFullYear();}
+function shake(el){if(!el)return;el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake');}
+function randAuth(){return String(Math.floor(100000+Math.random()*900000));}
+
+var ICON_OK='<svg width="56" height="56" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#0a9a44"/><polyline points="11,21 18,28 30,13" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+var ICON_BAD='<svg width="56" height="56" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#d03020"/><line x1="12" y1="12" x2="28" y2="28" stroke="#fff" stroke-width="4" stroke-linecap="round"/><line x1="28" y1="12" x2="12" y2="28" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>';
+var ICON_WARN='<svg width="50" height="50" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#f0a500"/><rect x="18" y="9" width="4" height="15" rx="2" fill="#fff"/><circle cx="20" cy="30" r="2.6" fill="#fff"/></svg>';
+var ICON_CARD_TAP='<svg class="tap-art" viewBox="0 0 72 46"><rect x="4" y="8" width="40" height="28" rx="5" fill="#1e293b" stroke="currentColor" stroke-width="2"/><rect x="10" y="16" width="10" height="8" rx="1.5" fill="#fbbf24"/><line x1="10" y1="29" x2="26" y2="29" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M50 15 Q56 22 50 29" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M56 10 Q65 22 56 34" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M62 5 Q74 22 62 39" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>';
+var VISA_HTML='<div class="visa"><div class="vt">Visa</div><svg class="vc" viewBox="0 0 76 76"><circle cx="38" cy="38" r="36" fill="#000"/><polyline points="21,39 33,51 56,26" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>';
+
+function touchPadHTML(okLabel){
+  var rows=[['1','2','3'],['4','5','6'],['7','8','9'],['✕','0','←']];
+  var h='<div class="tpad">';
+  for(var r=0;r<4;r++){
+    h+='<div class="trow">';
+    for(var c=0;c<3;c++){
+      var k=rows[r][c];
+      if(k==='✕')h+='<button class="tkey act" data-act="cancel">✕</button>';
+      else if(k==='←')h+='<button class="tkey act" data-act="clear">←</button>';
+      else h+='<button class="tkey" data-digit="'+k+'">'+k+'</button>';
+    }
+    h+='</div>';
+  }
+  h+='<button class="tkey ok-btn" data-act="enter">'+okLabel+'</button></div>';
+  return h;
+}
+
+/* ---------- Отрисовка ---------- */
+function render(){
+  if(!power){lcd.className='';lcd.innerHTML='';for(var z=0;z<leds.length;z++)leds[z].className='led';return;}
+  var sk=SKINS[skin],t=T[sk.lang],b='',full='',nav='',ledMode='off',cSym=cur();
+  var amtSm='<div class="amt sm">'+fmt(cents)+' '+cSym+'</div>';
+  lcd.className='sk-'+skin;
+
+  switch(state){
+    case 'BOOT':
+      full='<div class="boot"><div class="logo-box">'+sk.logo+'</div><div class="bl">'+sk.bootTitle+'</div><div class="bs">'+sk.bootSub+'</div><div class="ver">'+sk.ver+'</div><div class="bar"><i></i></div></div>';
+      break;
+
+    case 'MENU':
+      var n=sk.menu.length,perPage=6,totalPages=Math.ceil(n/perPage);
+      if(page>=totalPages)page=0;
+      var start=page*perPage,end=Math.min(start+perPage,n),li='';
+      for(var i=start;i<end;i++){
+        li+='<li data-idx="'+i+'"><b>'+(i+1)+'</b>'+sk.menu[i][0]+'<span class="arr">›</span></li>';
+      }
+      b='<div class="ttl l">'+t.menu+'<span class="pg">'+(page+1)+'/'+totalPages+'</span></div><ul class="menu">'+li+'</ul>';
+      nav='<button class="nbtn" data-act="pg-prev">'+t.up+'</button><button class="nbtn" data-act="pg-next">'+t.down+'</button><button class="nbtn" data-act="rcpt">'+t.rcptBtn+'</button><button class="nbtn" data-act="mute">'+(muted?'🔇':'🔊')+'</button>';
+      break;
+
+    case 'AMOUNT':
+      b='<div class="ttl">'+t.pay+'</div><div class="lab">'+t.enterAmt+'</div><div class="amt" id="amt">'+fmt(cents)+' '+cSym+'</div>'+touchPadHTML(t.next);
+      nav='<button class="nbtn" data-act="menu">'+t.toMenu+'</button><button class="nbtn" data-act="rcpt">'+t.rcptBtn+'</button>';
+      break;
+
+    case 'WAIT':
+      ledMode='blink';
+      b='<div class="ttl">'+t.pay+'</div>'+amtSm+'<div class="t1" style="margin-top:26px">'+t.tap+'</div><div class="tap-card" data-act="tap-now">'+ICON_CARD_TAP+'</div><div class="t2">'+t.tapSub+'</div>';
+      nav='<button class="nbtn" data-act="cancel">'+t.cancel+'</button>';
+      break;
+
+    case 'VISA':
+      ledMode='all';
+      full=VISA_HTML;
+      break;
+
+    case 'CONNECT':
+      b='<div class="ttl">'+t.pay+'</div>'+amtSm+'<div class="spin"></div><div class="t1 s" style="margin-top:16px">'+t.conn+'</div><div class="t2">'+t.wt+'</div>';
+      nav='<button class="nbtn" data-act="cancel">'+t.cancel+'</button>';
+      break;
+
+    case 'PIN':
+      var d='';for(var j=0;j<4;j++)d+='<i>'+(j<pin.length?'●':'')+'</i>';
+      b='<div class="ttl">'+t.pay+'</div>'+amtSm+'<div class="t2">'+t.enterPin+'</div><div class="pin" id="pin">'+d+'</div>'+touchPadHTML(t.confirm);
+      nav='<button class="nbtn" data-act="cancel">'+t.cancel+'</button>';
+      break;
+
+    case 'PROCESS':
+      b='<div class="spin" style="margin-top:58px"></div><div class="t1" style="margin-top:16px">'+t.proc+'</div><div class="t2">'+fmt(cents)+' '+cSym+'</div>';
+      break;
+
+    case 'TOPUP':
+      b='<div style="margin-top:46px">'+ICON_WARN+'</div><div class="t1 s warn" style="margin-top:12px">'+t.topup+'</div><div class="t2">'+t.topup2+'</div>';
+      break;
+
+    case 'SUCCESS':
+      ledMode='ok';
+      b='<div style="margin-top:34px">'+ICON_OK+'</div><div class="t1 ok" style="margin-top:12px">'+t.okT+'</div><div class="ln" style="font-size:15px;font-weight:700;margin-top:8px">'+fmt(lastTx.cents)+' '+lastTx.cur+'</div><div class="ln">'+t.auth+': '+lastTx.auth+'</div>';
+      nav='<button class="nbtn" data-act="rcpt">'+t.rcptBtn+'</button><button class="nbtn" data-act="done">'+t.toMenu+'</button>';
+      break;
+
+    case 'FAIL':
+      ledMode='err';
+      b='<div style="margin-top:34px">'+ICON_BAD+'</div><div class="t1 bad" style="margin-top:12px">'+t.failT+'</div><div class="ln" style="margin-top:8px">'+(lastTx.reason==='pin'?t.rPin:t.rFunds)+'</div>';
+      nav='<button class="nbtn" data-act="done">'+t.toMenu+'</button>';
+      break;
+
+    case 'HOME':
+      full='<div class="home" data-act="menu"><div class="hc">'+hhmm()+'</div><div class="bd-date">'+dmy()+'</div><div class="bl-tag">'+sk.app+'</div><div class="hh">'+t.homeH+'</div></div>';
+      break;
+
+    case 'SHIFT':
+      b='<div class="ttl">'+t.shift+'</div><div class="spin" style="margin-top:56px"></div><div class="t1 s" style="margin-top:16px">'+t.shiftRun+'</div>';
+      break;
+
+    case 'SHIFTREP':
+      b='<div class="ttl">'+t.shift+'</div><div style="margin-top:34px">'+ICON_OK+'</div><div class="t1 s ok" style="margin-top:12px">'+t.shiftOk+'</div><div class="ln">'+t.ops+': '+shiftInfo.n+' · '+fmt(shiftInfo.s)+' '+cSym+'</div><div class="t2">'+t.off+'</div>';
+      break;
+
+    case 'INFO':
+      b='<div class="ttl">'+infoData.title+'</div><div class="t1 s '+(infoData.cls||'')+'" style="margin-top:36px">'+infoData.head+'</div>';
+      for(var q=0;q<infoData.lines.length;q++)b+='<div class="ln">'+infoData.lines[q]+'</div>';
+      nav='<button class="nbtn" data-act="menu">'+t.toMenu+'</button>';
+      break;
+  }
+
+  lcd.innerHTML=full||('<div class="sb"><span class="sb-l">'+sk.app+'</span><span class="sb-r"><span class="sb-sig">4G</span><span class="clk">'+hhmm()+'</span></span></div><div class="bd'+(nav?'':' full-bd')+'">'+b+'</div>'+(nav?'<div class="nav">'+nav+'</div>':''));
+
+  for(var k=0;k<leds.length;k++){
+    var c='led';
+    if(ledMode==='all'||ledMode==='ok')c+=' on';
+    else if(ledMode==='err')c+=' err';
+    else if(ledMode==='blink'&&k===0)c+=' on blink';
+    leds[k].className=c;
+  }
+}
+setInterval(function(){var e=lcd.querySelector('.clk,.hc');if(e)e.textContent=hhmm();},10000);
+
+/* ---------- Переходы между состояниями ---------- */
+function go(s){
+  clearTimeout(timer);state=s;render();
+  var tm={
+    BOOT:function(){beep(880,.07,0,'sine');beep(1320,.07,.14,'sine');beep(1760,.11,.28,'sine');timer=setTimeout(toMenu,2200);},
+    WAIT:function(){beep(1200,.05);timer=setTimeout(function(){go('CONNECT');},3000);},
+    SHIFT:function(){var q=0;for(var i=0;i<sales.length;i++)q+=sales[i];shiftInfo={n:sales.length,s:q};sales=[];lastTx=null;timer=setTimeout(function(){state='SHIFTREP';render();beep(1200,.12,0,'sine');timer=setTimeout(powerOff,3800);},2000);},
+    VISA:function(){beep(1500,.1,1.5,'sine');beep(2000,.2,1.65,'sine');timer=setTimeout(function(){go('SUCCESS');},2900);},
+    CONNECT:function(){timer=setTimeout(function(){pin='';go('PIN');},1600);},
+    PROCESS:function(){timer=setTimeout(finishPay,1600);},
+    TOPUP:function(){beep(700,.15,0,'sine');beep(700,.15,.25,'sine');timer=setTimeout(paySuccess,2800);},
+    SUCCESS:function(){beep(1200,.12,0,'sine');beep(1600,.12,.14,'sine');beep(2000,.22,.28,'sine');timer=setTimeout(toHome,9000);},
+    FAIL:function(){beep(220,.5,0,'sawtooth');timer=setTimeout(toHome,9000);}
+  };
+  if(tm[s])tm[s]();
+}
+function toMenu(){clearTimeout(timer);cents=0;pin='';state='MENU';render();}
+function toHome(){clearTimeout(timer);cents=0;pin='';state='HOME';render();}
+function done(){if(state==='INFO')toMenu();else toHome();}
+function info(title,head,lines,ms,cls){
+  clearTimeout(timer);
+  infoData={title:title,head:head,lines:lines,cls:cls};
+  state='INFO';render();
+  timer=setTimeout(toMenu,ms||3000);
+}
+function connectTo(name){
+  var oldCur=SKINS[skin].cur;
+  skin=name;
+  if(SKINS[skin].cur!==oldCur){sales=[];lastTx=null;}
+  page=0;cents=0;pin='';
+  go('BOOT');
+}
+
+function finishPay(){
+  var d=nowDate(),when=dmy(d)+' '+hhmm(d),cSym=cur();
+  if(pin!==TERMINAL_PIN){lastTx={ok:false,reason:'pin',cents:cents,cur:cSym,auth:'',when:when};go('FAIL');return;}
+  if(cents>LIMIT){lastTx={ok:false,reason:'funds',cents:cents,cur:cSym,auth:'',when:when};go('FAIL');return;}
+  lastTx={ok:true,reason:'',cents:cents,cur:cSym,auth:randAuth(),when:when};
+  if(cents===LIMIT)go('TOPUP');else paySuccess();
+}
+function paySuccess(){sales.push(cents);go('VISA');}
+
+function showTx(){
+  var t=T[SKINS[skin].lang];
+  if(!lastTx){info(t.rcpt,t.noOps,[t.noOps2],2200,'warn');return;}
+  var x=lastTx;
+  info(t.rcpt,x.ok?t.rOk:t.rBad,[
+    fmt(x.cents)+' '+x.cur+' · '+x.when,
+    t.card+' •••• 4417',
+    x.ok?(t.auth+': '+x.auth):(t.reason+': '+(x.reason==='pin'?t.rPin:t.rFunds))
+  ],6000,x.ok?'ok':'bad');
+}
+
+function runAction(a){
+  var t=T[SKINS[skin].lang],cSym=cur();
+  if(a==='pay'){cents=0;go('AMOUNT');}
+  else if(a==='refund'){info(t.refund,t.refundNA,[t.refund2],2500,'warn');}
+  else if(a==='void'){
+    if(!lastTx||!lastTx.ok||lastTx.v){info(t.voidT,t.noOps,[t.noOps2],2200,'warn');}
+    else{lastTx.v=1;sales.pop();info(t.voidT,t.voided,[fmt(lastTx.cents)+' '+lastTx.cur],3000,'ok');}
+  }
+  else if(a==='copy'){showTx();}
+  else if(a==='xrep'){var q=0;for(var i=0;i<sales.length;i++)q+=sales[i];info(t.xrep,t.ops+': '+sales.length,[t.total+': '+fmt(q)+' '+cSym],5000,'ok');}
+  else if(a==='shift'){go('SHIFT');}
+  else connectTo(a);
+}
+
+/* ---------- Обработка сенсорных касаний ---------- */
+function handleInput(digit,act,idx){
+  var sk=SKINS[skin],t=T[sk.lang];
+  if(!power||state==='BOOT'||state==='PROCESS'||state==='TOPUP'||state==='VISA'||state==='SHIFT'||state==='SHIFTREP')return;
+  beep(1700,.04);
+
+  if(idx!==null){
+    if(state==='MENU'&&sk.menu[idx])runAction(sk.menu[idx][1]);
+    return;
+  }
+
+  if(digit!==null&&isDigit(digit)){
+    if(state==='AMOUNT'){
+      if(cents<100000000){cents=cents*10+parseInt(digit,10);render();}
+    }else if(state==='PIN'){
+      if(pin.length<4){pin+=digit;render();}
+    }
+    return;
+  }
+
+  if(act==='menu'){toMenu();return;}
+  if(act==='done'){done();return;}
+  if(act==='rcpt'){showTx();return;}
+  if(act==='tap-now'&&state==='WAIT'){go('CONNECT');return;}
+  if(act==='mute'){
+    muted=!muted;
+    if(!muted)beep(1400,.06);
+    info(t.sound,muted?t.sndOff:t.sndOn,[],1200,'warn');
+    return;
+  }
+  if(act==='pg-prev'||act==='pg-next'){
+    var totalPages=Math.ceil(sk.menu.length/6);
+    page=(page+(act==='pg-prev'?-1:1)+totalPages)%totalPages;
+    render();
+    return;
+  }
+  if(act==='cancel'){
+    if(state==='MENU'||state==='HOME')return;
+    if(state==='SUCCESS'||state==='FAIL'||state==='INFO'){done();return;}
+    cents=0;pin='';
+    info(t.pay,t.cancelled,[],1500,'warn');
+    return;
+  }
+  if(act==='clear'){
+    if(state==='AMOUNT'){cents=Math.floor(cents/10);render();}
+    else if(state==='PIN'){pin=pin.slice(0,-1);render();}
+    return;
+  }
+  if(act==='enter'){
+    if(state==='HOME')toMenu();
+    else if(state==='AMOUNT'){
+      if(cents>0)go('WAIT');
+      else{shake(document.getElementById('amt'));beep(300,.2);}
+    }else if(state==='PIN'){
+      if(pin.length===4)go('PROCESS');
+      else{shake(document.getElementById('pin'));beep(300,.2);}
+    }else if(state==='SUCCESS'||state==='FAIL'||state==='INFO'){done();}
+    return;
+  }
+}
+
+lcd.addEventListener('click',function(e){
+  var el=e.target;
+  while(el&&el!==lcd){
+    if(el.getAttribute){
+      var d=el.getAttribute('data-digit');
+      var a=el.getAttribute('data-act');
+      var ix=el.getAttribute('data-idx');
+      if(d!==null||a!==null||ix!==null){
+        handleInput(d,a,ix!==null?parseInt(ix,10):null);
+        return;
+      }
+    }
+    el=el.parentNode;
+  }
+});
+
+/* Поддержка клавиатуры при тесте на Mac/ПК */
+document.addEventListener('keydown',function(e){
+  if(isDigit(e.key))handleInput(e.key,null,null);
+  else if(e.key==='Enter')handleInput(null,'enter',null);
+  else if(e.key==='Escape')handleInput(null,'cancel',null);
+  else if(e.key==='Backspace'){handleInput(null,'clear',null);e.preventDefault();}
+});
+
+/* ---------- Масштаб под iPhone 4s (320x480) и 3D-переворот ---------- */
+function fit(){
+  var w=window.innerWidth,h=window.innerHeight,s=Math.min(w/320,h/480);
+  if(s>2.2)s=2.2;
+  var tr='scale('+s+')';
+  stage.style.webkitTransform=tr;stage.style.transform=tr;
+  stage.style.left=Math.max(0,(w-320*s)/2)+'px';
+  stage.style.top=Math.max(0,(h-480*s)/2)+'px';
+}
+window.addEventListener('resize',fit);
+window.addEventListener('orientationchange',function(){setTimeout(fit,200);});
+
+var rot=document.getElementById('rot'),back=document.getElementById('back'),isFlipped=false,flipTimer=null;
+document.getElementById('flipbtn').addEventListener('click',function(){
+  isFlipped=!isFlipped;
+  clearTimeout(flipTimer);
+  if(isFlipped)rot.classList.add('flip');
+  else rot.classList.remove('flip');
+  flipTimer=setTimeout(function(){
+    if(isFlipped)rot.classList.add('show-back');
+    else rot.classList.remove('show-back');
+  },340);
+});
+
+document.getElementById('pwr').addEventListener('click',function(){if(power)powerOff();else{power=true;back.className='';go('BOOT');}});
+function powerOff(){clearTimeout(timer);power=false;state='OFF';render();back.className='off';}
+fit();
+go('BOOT');
+})();
+</script>
+</body>
+</html>
