@@ -9,38 +9,38 @@
 <title>ПриватБанк · Smart POS 2026</title>
 <style>
 *{box-sizing:border-box;-webkit-box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-html,body{margin:0;height:100%;overflow:hidden;font-family:-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;touch-action:manipulation;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;touch-action:manipulation;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
 body{background:#090b0f;background:-webkit-radial-gradient(50% 28%,ellipse farthest-corner,#1c2420 0%,#090b0f 78%);background:radial-gradient(880px 600px at 50% 28%,#1c2420 0%,#090b0f 78%)}
-#stage{position:absolute;width:320px;height:480px;left:0;top:0;-webkit-transform-origin:0 0;transform-origin:0 0;-webkit-perspective:1200px;perspective:1200px}
+#stage{position:absolute;width:320px;height:466px;left:0;top:0;-webkit-transform-origin:0 0;transform-origin:0 0;-webkit-perspective:1200px;perspective:1200px}
 
 /* ===== Верхняя кнопка переворота ===== */
-#flipbtn{position:absolute;left:96px;top:8px;width:128px;height:28px;border-radius:14px;border:0;color:#d6dbe4;font:600 11px -apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;
+#flipbtn{position:absolute;left:96px;top:4px;width:128px;height:26px;border-radius:13px;border:0;color:#d6dbe4;font:600 11px -apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;
  background:rgba(255,255,255,.09);-webkit-box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);cursor:pointer;z-index:10;outline:none;-webkit-appearance:none}
 #flipbtn:active{-webkit-transform:scale(.96);transform:scale(.96)}
 
 /* ===== Безрамочный сенсорный корпус 2026 ===== */
-#rot{position:absolute;left:10px;top:42px;width:300px;height:434px;-webkit-transition:-webkit-transform .7s cubic-bezier(.3,.7,.2,1);transition:transform .7s cubic-bezier(.3,.7,.2,1)}
+#rot{position:absolute;left:10px;top:34px;width:300px;height:426px;-webkit-transition:-webkit-transform .7s cubic-bezier(.3,.7,.2,1);transition:transform .7s cubic-bezier(.3,.7,.2,1)}
 #rot.flip{-webkit-transform:rotateY(180deg);transform:rotateY(180deg)}
 
-#term{position:absolute;left:0;top:0;width:300px;height:434px;border-radius:36px;
+#term{position:absolute;left:0;top:0;width:300px;height:426px;border-radius:36px;
  background:#171a1e;background:-webkit-linear-gradient(300deg,#292e36 0%,#171a1e 48%,#0e1013 100%);background:linear-gradient(150deg,#292e36 0%,#171a1e 48%,#0e1013 100%);
  border:1px solid rgba(255,255,255,.1);
  -webkit-box-shadow:0 34px 56px -12px rgba(0,0,0,.85),0 10px 20px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.2),inset 0 -3px 8px rgba(0,0,0,.6);
  box-shadow:0 34px 56px -12px rgba(0,0,0,.85),0 10px 20px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.2),inset 0 -3px 8px rgba(0,0,0,.6)}
 
 /* Верхний козырёк ПриватБанка + NFC */
-#nfc-visor{position:absolute;left:18px;right:18px;top:8px;height:30px;border-radius:22px 22px 10px 10px;
+#nfc-visor{position:absolute;left:18px;right:18px;top:7px;height:28px;border-radius:20px 20px 10px 10px;
  background:#101316;background:-webkit-linear-gradient(#1d2228,#0e1013);background:linear-gradient(#1d2228,#0e1013);
  border:1px solid rgba(255,255,255,.07);-webkit-box-shadow:inset 0 1px 2px rgba(0,0,0,.85);box-shadow:inset 0 1px 2px rgba(0,0,0,.85)}
 
-#pb-badge{position:absolute;left:10px;top:5px;height:18px;line-height:18px;padding:0 8px 0 5px;border-radius:9px;background:rgba(117,191,38,.16);border:1px solid rgba(117,191,38,.35)}
+#pb-badge{position:absolute;left:9px;top:4px;height:18px;line-height:18px;padding:0 8px 0 5px;border-radius:9px;background:rgba(117,191,38,.16);border:1px solid rgba(117,191,38,.35)}
 #pb-badge svg{vertical-align:middle;margin-top:-2px;margin-right:4px}
 #pb-badge span{font-size:8.5px;font-weight:700;letter-spacing:.3px;color:#98df4a}
 
-#nfc-zone{position:absolute;left:50%;top:5px;width:36px;height:18px;margin-left:-12px;text-align:center}
+#nfc-zone{position:absolute;left:50%;top:4px;width:36px;height:18px;margin-left:-12px;text-align:center}
 #nfc-zone svg{width:22px;height:17px;opacity:.75}
 
-#leds{position:absolute;right:11px;top:11px;white-space:nowrap}
+#leds{position:absolute;right:11px;top:10px;white-space:nowrap}
 .led{display:inline-block;vertical-align:middle;width:5.5px;height:5.5px;border-radius:50%;background:#262a32;-webkit-box-shadow:inset 0 1px 1px rgba(0,0,0,.8);box-shadow:inset 0 1px 1px rgba(0,0,0,.8)}
 .led+.led{margin-left:4px}
 .led.on{background:#75bf26;-webkit-box-shadow:0 0 8px #75bf26;box-shadow:0 0 8px #75bf26}
@@ -50,59 +50,69 @@ body{background:#090b0f;background:-webkit-radial-gradient(50% 28%,ellipse farth
 @keyframes blink{50%{opacity:.2}}
 
 /* ===== Сенсорный дисплей во весь корпус ===== */
-#frame{position:absolute;left:12px;top:42px;width:276px;height:376px;border-radius:26px;background:#040507;padding:4px;
+#frame{position:absolute;left:12px;top:39px;width:276px;height:370px;border-radius:26px;background:#040507;padding:4px;
  -webkit-box-shadow:inset 0 0 0 1px rgba(255,255,255,.11),0 2px 10px rgba(0,0,0,.75);
  box-shadow:inset 0 0 0 1px rgba(255,255,255,.11),0 2px 10px rgba(0,0,0,.75)}
 #frame:after{content:"";position:absolute;top:4px;left:4px;right:4px;bottom:4px;border-radius:22px;pointer-events:none;
  background:-webkit-linear-gradient(325deg,rgba(255,255,255,.06) 0%,rgba(255,255,255,0) 35%);background:linear-gradient(125deg,rgba(255,255,255,.06) 0%,rgba(255,255,255,0) 35%)}
-#lcd{position:relative;width:268px;height:368px;border-radius:22px;overflow:hidden;background:#141815;color:#fff}
+#lcd{position:relative;width:268px;height:362px;border-radius:22px;overflow:hidden;background:#141815;color:#fff}
 
 #model{position:absolute;left:0;right:0;bottom:5px;text-align:center;font-size:6.5px;letter-spacing:2.8px;color:#5f6773;font-weight:700}
 
-/* ===== Статус-бар и нижняя сенсорная панель навигации ===== */
-.sb{position:absolute;left:0;right:0;top:0;height:22px;line-height:22px;font-size:10px;font-weight:600;padding:0 12px;z-index:2}
+/* ===== Статус-бар и нижняя панель навигации (только там, где нет клавиатуры) ===== */
+.sb{position:absolute;left:0;right:0;top:0;height:21px;line-height:21px;font-size:10px;font-weight:600;padding:0 12px;z-index:2}
 .sb-l{float:left;letter-spacing:.2px}
 .sb-r{float:right;opacity:.92}
 .sb-sig{display:inline-block;margin-right:5px;font-size:8.5px;letter-spacing:.8px}
 
-.bd{position:absolute;left:0;right:0;top:22px;bottom:34px;padding:8px 12px 4px;text-align:center}
-.bd.full-bd{bottom:0;padding-bottom:10px}
+.bd{position:absolute;left:0;right:0;top:21px;bottom:34px;padding:6px 12px 4px;text-align:center}
+.bd.full-bd{bottom:0;padding-bottom:8px}
 
-.nav{position:absolute;left:0;right:0;bottom:0;height:34px;padding:4px 10px;border-top:1px solid rgba(128,128,128,.16);text-align:center}
-.nbtn{display:inline-block;height:25px;line-height:25px;padding:0 11px;margin:0 3px;border-radius:12px;border:0;font-family:inherit;font-size:10px;font-weight:700;cursor:pointer;outline:none;-webkit-appearance:none}
+.nav{position:absolute;left:0;right:0;bottom:0;height:34px;padding:4px 8px;border-top:1px solid rgba(128,128,128,.16);text-align:center}
+.nbtn{display:inline-block;height:25px;line-height:25px;padding:0 10px;margin:0 2px;border-radius:12px;border:0;font-family:inherit;font-size:10px;font-weight:700;cursor:pointer;outline:none;-webkit-appearance:none}
 .nbtn:active{-webkit-transform:scale(.95);transform:scale(.95)}
 
 /* ===== Типографика и компоненты сенсорного интерфейса ===== */
-.ttl{font-size:10px;font-weight:700;letter-spacing:1.3px;height:16px;line-height:16px;position:relative;text-transform:uppercase;margin-bottom:4px}
+.ttl{font-size:10px;font-weight:700;letter-spacing:1.2px;height:15px;line-height:15px;position:relative;text-transform:uppercase;margin-bottom:3px}
 .ttl.l{text-align:left;padding-left:2px}
 .ttl .pg{position:absolute;right:2px;top:0;font-size:9px;letter-spacing:.5px;opacity:.8}
 
-.lab{font-size:12px;margin-top:4px}
-.amt{font-size:32px;font-weight:700;margin-top:2px;letter-spacing:-.5px}
-.amt.sm{font-size:20px;margin-top:2px;letter-spacing:-.2px}
+.lab{font-size:11px;margin-top:2px}
+.amt{font-size:30px;font-weight:700;margin-top:1px;letter-spacing:-.5px}
+.amt.big{font-size:36px;margin-top:26px}
+.amt.sm{font-size:18px;margin-top:1px;letter-spacing:-.2px}
 .t1{font-size:15px;font-weight:700;margin-top:8px}
 .t1.s{font-size:13px}
-.t2{font-size:11px;margin-top:4px}
+.t2{font-size:10.5px;margin-top:2px}
 .ln{font-size:11.5px;margin-top:5px}
 
-/* Сенсорное меню (6 пунктов на экран + листание) */
+/* Сенсорное меню */
 .menu{list-style:none;margin:4px 0 0;padding:0}
-.menu li{height:38px;line-height:38px;margin:0 0 6px;padding:0 11px;border-radius:12px;text-align:left;font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;cursor:pointer;position:relative}
+.menu li{height:37px;line-height:37px;margin:0 0 6px;padding:0 11px;border-radius:12px;text-align:left;font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;cursor:pointer;position:relative}
 .menu li:active{-webkit-transform:scale(.98);transform:scale(.98)}
 .menu li b{display:inline-block;width:20px;height:20px;line-height:20px;text-align:center;border-radius:7px;font-size:10.5px;margin-right:8px;font-weight:700}
 .menu li .arr{float:right;opacity:.55;font-size:13px}
 
-/* Сенсорная цифровая клавиатура (сумма и ПИН) */
-.tpad{margin-top:8px;font-size:0}
-.trow{margin-bottom:6px;white-space:nowrap}
-.tkey{display:inline-block;vertical-align:top;width:74px;height:42px;line-height:42px;margin:0 3px;border-radius:12px;border:0;font-family:inherit;font-size:19px;font-weight:600;cursor:pointer;outline:none;-webkit-appearance:none}
+/* Сенсорная цифровая клавиатура с возможностью скрытия */
+.kb-bar{margin-top:5px;margin-bottom:5px;text-align:center}
+.kb-toggle{display:inline-block;height:22px;line-height:22px;padding:0 12px;border-radius:11px;border:0;font-family:inherit;font-size:9.5px;font-weight:700;cursor:pointer;outline:none;-webkit-appearance:none}
+.kb-toggle:active{-webkit-transform:scale(.95);transform:scale(.95)}
+
+.tpad{margin-top:2px;font-size:0}
+.trow{margin-bottom:5px;white-space:nowrap}
+.tkey{display:inline-block;vertical-align:top;width:74px;height:39px;line-height:39px;margin:0 3px;border-radius:11px;border:0;font-family:inherit;font-size:18px;font-weight:600;cursor:pointer;outline:none;-webkit-appearance:none}
 .tkey:active{-webkit-transform:scale(.94);transform:scale(.94)}
 .tkey.act{font-size:15px;font-weight:700}
-.tkey.ok-btn{width:234px;height:40px;line-height:40px;margin-top:2px;font-size:13px;font-weight:700;letter-spacing:.5px;text-transform:uppercase}
+.tkey.cancel-k{font-size:14px;font-weight:700}
+
+.ok-wrap{margin-top:6px}
+.ok-btn{display:inline-block;width:234px;height:40px;line-height:40px;border-radius:13px;border:0;font-family:inherit;font-size:12.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;cursor:pointer;outline:none;-webkit-appearance:none}
+.ok-btn:active{-webkit-transform:scale(.96);transform:scale(.96)}
 
 /* Точки ПИН-кода */
-.pin{margin-top:6px;margin-bottom:6px;font-size:0}
-.pin i{display:inline-block;width:36px;height:38px;line-height:36px;margin:0 5px;border-radius:11px;font-style:normal;font-size:18px;border:1.5px solid #cbd5e1;background:#fff;color:#0f172a}
+.pin{margin-top:4px;margin-bottom:4px;font-size:0}
+.pin.big{margin-top:24px;margin-bottom:18px}
+.pin i{display:inline-block;width:34px;height:35px;line-height:33px;margin:0 5px;border-radius:10px;font-style:normal;font-size:17px;border:1.5px solid #cbd5e1;background:#fff;color:#0f172a}
 
 /* Анимации ожидания и карты */
 .spin{width:38px;height:38px;margin:34px auto 0;border:3.5px solid rgba(128,128,128,.25);border-top-color:#75bf26;border-radius:50%;-webkit-animation:sp .8s linear infinite;animation:sp .8s linear infinite}
@@ -120,7 +130,7 @@ body{background:#090b0f;background:-webkit-radial-gradient(50% 28%,ellipse farth
 
 /* Экран загрузки банка */
 .boot{position:absolute;top:0;left:0;right:0;bottom:0;text-align:center;z-index:5}
-.boot .logo-box{margin:86px auto 0;display:inline-block}
+.boot .logo-box{margin:82px auto 0;display:inline-block}
 .boot .bl{margin-top:14px;font-size:24px;font-weight:800;letter-spacing:-.3px}
 .boot .bs{margin-top:6px;font-size:11px;opacity:.85}
 .boot .ver{position:absolute;left:0;right:0;bottom:34px;font-size:9px;opacity:.65;letter-spacing:.5px}
@@ -131,17 +141,17 @@ body{background:#090b0f;background:-webkit-radial-gradient(50% 28%,ellipse farth
 
 /* Экран блокировки / ожидания */
 .home{position:absolute;top:0;left:0;right:0;bottom:0;text-align:center;z-index:3;cursor:pointer}
-.home .hc{margin-top:68px;font-size:46px;font-weight:700;letter-spacing:-1px}
+.home .hc{margin-top:66px;font-size:46px;font-weight:700;letter-spacing:-1px}
 .home .bd-date{font-size:13px;opacity:.85;margin-top:4px}
 .home .bl-tag{display:inline-block;margin-top:24px;padding:6px 16px;border-radius:16px;background:rgba(255,255,255,.14);font-size:13px;font-weight:700}
 .home .hh{position:absolute;left:0;right:0;bottom:22px;font-size:11px;opacity:.85}
 
 /* Visa анимация */
 .visa{position:absolute;top:0;left:0;right:0;bottom:0;background:#fff;z-index:4}
-.visa .vt{position:absolute;left:0;right:0;top:152px;text-align:center;font:italic 900 48px/52px "Arial Black",Arial,Helvetica,sans-serif;letter-spacing:-1px;color:#1a1f71;opacity:0;-webkit-animation:vt 1.9s ease forwards;animation:vt 1.9s ease forwards}
+.visa .vt{position:absolute;left:0;right:0;top:150px;text-align:center;font:italic 900 48px/52px "Arial Black",Arial,Helvetica,sans-serif;letter-spacing:-1px;color:#1a1f71;opacity:0;-webkit-animation:vt 1.9s ease forwards;animation:vt 1.9s ease forwards}
 @-webkit-keyframes vt{0%{opacity:0;-webkit-transform:scale(.8)}20%{opacity:1;-webkit-transform:scale(1)}58%{opacity:1;-webkit-transform:scale(1)}100%{opacity:0;-webkit-transform:scale(.3)}}
 @keyframes vt{0%{opacity:0;transform:scale(.8)}20%{opacity:1;transform:scale(1)}58%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.3)}}
-.visa .vc{position:absolute;left:92px;top:142px;width:84px;height:84px;-webkit-transform:scale(0);transform:scale(0);-webkit-animation:vc .6s ease 1.25s forwards;animation:vc .6s ease 1.25s forwards}
+.visa .vc{position:absolute;left:92px;top:140px;width:84px;height:84px;-webkit-transform:scale(0);transform:scale(0);-webkit-animation:vc .6s ease 1.25s forwards;animation:vc .6s ease 1.25s forwards}
 @-webkit-keyframes vc{0%{-webkit-transform:scale(0)}65%{-webkit-transform:scale(1.12)}100%{-webkit-transform:scale(1)}}
 @keyframes vc{0%{transform:scale(0)}65%{transform:scale(1.12)}100%{transform:scale(1)}}
 .visa .vc polyline{stroke-dasharray:60;stroke-dashoffset:60;-webkit-animation:vk .45s ease 1.75s forwards;animation:vk .45s ease 1.75s forwards}
@@ -152,7 +162,7 @@ body{background:#090b0f;background:-webkit-radial-gradient(50% 28%,ellipse farth
    СЕНСОРНЫЕ СКИНЫ 5 БАНКОВ (БЕЗ CSS-ПЕРЕМЕННЫХ)
    ========================================================= */
 
-/* 1. ПРИВАТБАНК (основной терминал) */
+/* 1. ПРИВАТБАНК */
 #lcd.sk-privat{background:#161b17;background:-webkit-linear-gradient(#1f2620,#121613);background:linear-gradient(#1f2620,#121613);color:#f3f7f2}
 #lcd.sk-privat .sb{background:#0f1310;color:#9ed952;border-bottom:1px solid rgba(117,191,38,.25)}
 #lcd.sk-privat .boot,#lcd.sk-privat .home{background:#161b17;background:-webkit-linear-gradient(145deg,#212b22,#101411);background:linear-gradient(145deg,#212b22,#101411);color:#fff}
@@ -165,8 +175,9 @@ body{background:#090b0f;background:-webkit-radial-gradient(50% 28%,ellipse farth
 #lcd.sk-privat .menu li:active{background:#75bf26;color:#0f1708}
 #lcd.sk-privat .tkey{background:#242c25;color:#f3f7f2;border:1px solid rgba(255,255,255,.08)}
 #lcd.sk-privat .tkey.act{background:#313b32;color:#b8c7b9}
-#lcd.sk-privat .tkey.ok-btn{background:#75bf26;color:#0f1708;border:0}
-#lcd.sk-privat .nbtn{background:rgba(255,255,255,.08);color:#d7e3d8}
+#lcd.sk-privat .tkey.cancel-k{background:#3a2022;color:#ff8a8a;border-color:rgba(255,92,92,.25)}
+#lcd.sk-privat .ok-btn{background:#75bf26;color:#0f1708}
+#lcd.sk-privat .nbtn,#lcd.sk-privat .kb-toggle{background:rgba(255,255,255,.09);color:#d7e3d8}
 #lcd.sk-privat .pin i{border-color:#3a473b;background:#222923;color:#fff}
 #lcd.sk-privat .spin{border-color:rgba(134,212,50,.22);border-top-color:#86d432}
 #lcd.sk-privat .ok{color:#75bf26}#lcd.sk-privat .bad{color:#ff5c5c}#lcd.sk-privat .warn{color:#f5b82e}
@@ -184,8 +195,9 @@ body{background:#090b0f;background:-webkit-radial-gradient(50% 28%,ellipse farth
 #lcd.sk-mono .menu li:active{background:#ffffff;color:#09090b}
 #lcd.sk-mono .tkey{background:#18181b;color:#ffffff;border:1px solid #27272a}
 #lcd.sk-mono .tkey.act{background:#27272a;color:#d4d4d8}
-#lcd.sk-mono .tkey.ok-btn{background:#ffffff;color:#09090b;border:0}
-#lcd.sk-mono .nbtn{background:#18181b;color:#e4e4e7}
+#lcd.sk-mono .tkey.cancel-k{background:#2c1517;color:#fca5a5;border-color:#451a1d}
+#lcd.sk-mono .ok-btn{background:#ffffff;color:#09090b}
+#lcd.sk-mono .nbtn,#lcd.sk-mono .kb-toggle{background:#18181b;color:#e4e4e7}
 #lcd.sk-mono .pin i{border-color:#3f3f46;background:#18181b;color:#ffffff}
 #lcd.sk-mono .spin{border-color:#27272a;border-top-color:#fa5252}
 #lcd.sk-mono .ok{color:#4ade80}#lcd.sk-mono .bad{color:#fa5252}#lcd.sk-mono .warn{color:#fbbf24}
@@ -201,8 +213,9 @@ body{background:#090b0f;background:-webkit-radial-gradient(50% 28%,ellipse farth
 #lcd.sk-oschad .menu li:active{background:#00994c;color:#ffffff}
 #lcd.sk-oschad .tkey{background:#ffffff;color:#0d261b;border:1px solid #cde0d6}
 #lcd.sk-oschad .tkey.act{background:#e2efe8;color:#007a3d}
-#lcd.sk-oschad .tkey.ok-btn{background:#00994c;color:#ffffff;border:0}
-#lcd.sk-oschad .nbtn{background:#e2efe8;color:#0d261b}
+#lcd.sk-oschad .tkey.cancel-k{background:#fee2e2;color:#b91c1c;border-color:#fecaca}
+#lcd.sk-oschad .ok-btn{background:#00994c;color:#ffffff}
+#lcd.sk-oschad .nbtn,#lcd.sk-oschad .kb-toggle{background:#e2efe8;color:#0d261b}
 #lcd.sk-oschad .pin i{border-color:#b8d4c5;background:#ffffff;color:#0d261b}
 #lcd.sk-oschad .spin{border-color:#cbe0d5;border-top-color:#00994c}
 #lcd.sk-oschad .ok{color:#008a43}#lcd.sk-oschad .bad{color:#d92d20}#lcd.sk-oschad .warn{color:#b57200}
@@ -218,8 +231,9 @@ body{background:#090b0f;background:-webkit-radial-gradient(50% 28%,ellipse farth
 #lcd.sk-alfa .menu li:active{background:#ef3124;color:#ffffff}
 #lcd.sk-alfa .tkey{background:#ffffff;color:#121316;border:1px solid #dfe2e8}
 #lcd.sk-alfa .tkey.act{background:#eceef2;color:#374151}
-#lcd.sk-alfa .tkey.ok-btn{background:#ef3124;color:#ffffff;border:0}
-#lcd.sk-alfa .nbtn{background:#eceef2;color:#121316}
+#lcd.sk-alfa .tkey.cancel-k{background:#fee2e2;color:#b91c1c;border-color:#fecaca}
+#lcd.sk-alfa .ok-btn{background:#ef3124;color:#ffffff}
+#lcd.sk-alfa .nbtn,#lcd.sk-alfa .kb-toggle{background:#eceef2;color:#121316}
 #lcd.sk-alfa .pin i{border-color:#d8dce3;background:#ffffff;color:#121316}
 #lcd.sk-alfa .spin{border-color:#f3d2cf;border-top-color:#ef3124}
 #lcd.sk-alfa .ok{color:#16a34a}#lcd.sk-alfa .bad{color:#ef3124}#lcd.sk-alfa .warn{color:#c27803}
@@ -236,8 +250,9 @@ body{background:#090b0f;background:-webkit-radial-gradient(50% 28%,ellipse farth
 #lcd.sk-vtb .menu li:active{background:#0a2896;color:#ffffff}
 #lcd.sk-vtb .tkey{background:#ffffff;color:#0b1d42;border:1px solid #c5d4ed}
 #lcd.sk-vtb .tkey.act{background:#dce7fa;color:#0a2896}
-#lcd.sk-vtb .tkey.ok-btn{background:#0a2896;color:#ffffff;border:0}
-#lcd.sk-vtb .nbtn{background:#dce7fa;color:#0b1d42}
+#lcd.sk-vtb .tkey.cancel-k{background:#fee2e2;color:#b91c1c;border-color:#fecaca}
+#lcd.sk-vtb .ok-btn{background:#0a2896;color:#ffffff}
+#lcd.sk-vtb .nbtn,#lcd.sk-vtb .kb-toggle{background:#dce7fa;color:#0b1d42}
 #lcd.sk-vtb .pin i{border-color:#bccce8;background:#ffffff;color:#0b1d42}
 #lcd.sk-vtb .spin{border-color:#c9d8f2;border-top-color:#0a2896}
 #lcd.sk-vtb .ok{color:#0a8a3e}#lcd.sk-vtb .bad{color:#d92d20}#lcd.sk-vtb .warn{color:#b57200}
@@ -245,17 +260,17 @@ body{background:#090b0f;background:-webkit-radial-gradient(50% 28%,ellipse farth
 /* ===== Задняя крышка ===== */
 #rot.show-back #term{display:none}
 #rot.show-back #back{display:block}
-#back{position:absolute;top:0;left:0;width:300px;height:434px;display:none;-webkit-transform:rotateY(180deg);transform:rotateY(180deg);border-radius:36px;text-align:center;
+#back{position:absolute;top:0;left:0;width:300px;height:426px;display:none;-webkit-transform:rotateY(180deg);transform:rotateY(180deg);border-radius:36px;text-align:center;
  background:#14171c;background:-webkit-linear-gradient(250deg,#282c35,#14171c);background:linear-gradient(200deg,#282c35,#14171c);border:1px solid rgba(255,255,255,.08);
  -webkit-box-shadow:0 34px 56px -12px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.15);box-shadow:0 34px 56px -12px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.15)}
 #back:before{content:"";position:absolute;left:20px;right:20px;top:22px;height:86px;border-radius:16px;border:1px solid rgba(255,255,255,.05);background:rgba(0,0,0,.25);pointer-events:none}
 #cam-ring{position:absolute;left:132px;top:46px;width:36px;height:36px;border-radius:50%;background:#0a0c0f;border:2px solid #353b47;-webkit-box-shadow:inset 0 0 8px #000;box-shadow:inset 0 0 8px #000}
 #cam-ring:after{content:"";position:absolute;left:11px;top:11px;width:10px;height:10px;border-radius:50%;background:#1e3a5f}
-#pwr{position:absolute;left:112px;top:172px;width:76px;height:76px;border-radius:50%;border:0;font-size:30px;color:#fff;cursor:pointer;outline:none;-webkit-appearance:none;
+#pwr{position:absolute;left:112px;top:168px;width:76px;height:76px;border-radius:50%;border:0;font-size:30px;color:#fff;cursor:pointer;outline:none;-webkit-appearance:none;
  background:#75bf26;background:-webkit-linear-gradient(#92db3d,#5ea318);background:linear-gradient(#92db3d,#5ea318);-webkit-box-shadow:0 4px 0 #37630a,0 10px 18px rgba(0,0,0,.55),0 0 26px rgba(117,191,38,.35);box-shadow:0 4px 0 #37630a,0 10px 18px rgba(0,0,0,.55),0 0 26px rgba(117,191,38,.35);-webkit-transition:-webkit-transform .08s,background .2s;transition:transform .08s,background .2s}
 #back.off #pwr{background:#c43238;background:-webkit-linear-gradient(#e8545a,#c43238);background:linear-gradient(#e8545a,#c43238);-webkit-box-shadow:0 4px 0 #6b181c,0 10px 18px rgba(0,0,0,.55);box-shadow:0 4px 0 #6b181c,0 10px 18px rgba(0,0,0,.55)}
 #pwr:active{-webkit-transform:translateY(3px);transform:translateY(3px)}
-#back .bl2{position:absolute;left:0;right:0;top:264px;font-size:9px;letter-spacing:2.5px;color:#8e96a4;font-weight:700}
+#back .bl2{position:absolute;left:0;right:0;top:260px;font-size:9px;letter-spacing:2.5px;color:#8e96a4;font-weight:700}
 #bmodel{position:absolute;left:0;right:0;bottom:20px;font-size:7px;letter-spacing:3px;color:#68707d;font-weight:700}
 </style>
 </head>
@@ -291,29 +306,31 @@ body{background:#090b0f;background:-webkit-radial-gradient(50% 28%,ellipse farth
 <script>
 (function(){
 var TERMINAL_PIN='2580';
-var LIMIT=2345600; /* 23 456,00 грн или руб в копейках */
+var LIMIT=2345600;
 
 var lcd=document.getElementById('lcd'),stage=document.getElementById('stage');
 var leds=document.querySelectorAll('.led');
-var state='BOOT',skin='privat',page=0,cents=0,pin='',timer=null,infoData=null,lastTx=null,sales=[],muted=false,power=true,shiftInfo=null;
+var state='BOOT',skin='privat',page=0,cents=0,pin='',timer=null,infoData=null,lastTx=null,sales=[],muted=false,power=true,shiftInfo=null,kbVisible=true;
 
 /* ---------- Тексты ---------- */
 var T={
  uk:{menu:'ГОЛОВНЕ МЕНЮ',pay:'ОПЛАТА КАРТКОЮ',enterAmt:'Введіть суму до сплати',next:'ДАЛІ',confirm:'ПІДТВЕРДИТИ',
+  hideKb:'⌄ Прибрати клавіатуру',showKb:'⌨ Показати клавіатуру',
   tap:'Прикладіть картку',tapSub:'NFC · Apple Pay · Google Pay · або натисніть на картку',conn:'З\'єднання з банком',wt:'Авторизація операції…',enterPin:'Введіть PIN-код картки',
   proc:'Обробка платежу…',topup:'Поповніть рахунок картки',topup2:'Очікуємо підтвердження…',
   okT:'ОПЛАТУ СХВАЛЕНО',failT:'ОПЛАТУ ВІДХИЛЕНО',rPin:'Невірний PIN-код',rFunds:'Недостатньо коштів',
-  toMenu:'В меню',back:'Назад',cancel:'Скасувати',rcptBtn:'Чек',up:'▲ Вгору',down:'▼ Далі',sndBtn:'Звук',
+  toMenu:'В меню',cancel:'Скасувати',rcptBtn:'Чек',up:'▲ Вгору',down:'▼ Далі',
   auth:'Код авт.',cancelled:'Операцію скасовано',
   refund:'ПОВЕРНЕННЯ',refundNA:'Повернення заблоковано',refund2:'Зверніться до банку-еквайра',
   rcpt:'ЕЛЕКТРОННИЙ ЧЕК',noOps:'Операцій немає',noOps2:'Зміна ще порожня',rOk:'СХВАЛЕНО',rBad:'ВІДМОВА',card:'Visa Contactless',reason:'Причина',
   sndOn:'Звук увімкнено',sndOff:'Звук вимкнено',sound:'ЗВУК ТЕРМІНАЛА',
-  shift:'ЗАКРИТТЯ ЗМІНИ',shiftRun:'Звірка підсумків з банком…',shiftOk:'Сміну закрито',ops:'Операцій',total:'Разом',off:'Вимкнення термінала…',xrep:'X-ЗВІТ ЗА ЗМІНУ',voidT:'СКАСУВАННЯ',voided:'Останній чек скасовано',homeH:'Торкніться екрана, щоб відкрити меню'},
+  shift:'ЗАКРИТТЯ ЗМІНИ',shiftRun:'Звірка підсумків з банком…',shiftOk:'Зміну закрито',ops:'Операцій',total:'Разом',off:'Вимкнення термінала…',xrep:'X-ЗВІТ ЗА ЗМІНУ',voidT:'СКАСУВАННЯ',voided:'Останній чек скасовано',homeH:'Торкніться екрана, щоб відкрити меню'},
  ru:{menu:'ГЛАВНОЕ МЕНЮ',pay:'ОПЛАТА КАРТОЙ',enterAmt:'Введите сумму оплаты',next:'ДАЛЕЕ',confirm:'ПОДТВЕРДИТЬ',
+  hideKb:'⌄ Убрать клавиатуру',showKb:'⌨ Показать клавиатуру',
   tap:'Приложите карту',tapSub:'NFC · Mir Pay · СБП · или нажмите на карту',conn:'Связь с банком',wt:'Авторизация операции…',enterPin:'Введите ПИН-код карты',
   proc:'Обработка платежа…',topup:'Пополните баланс карты',topup2:'Ожидаем подтверждение…',
   okT:'ОПЛАТА ОДОБРЕНА',failT:'ОПЛАТА ОТКЛОНЕНА',rPin:'Неверный ПИН-код',rFunds:'Недостаточно средств',
-  toMenu:'В меню',back:'Назад',cancel:'Отмена',rcptBtn:'Чек',up:'▲ Вверх',down:'▼ Далее',sndBtn:'Звук',
+  toMenu:'В меню',cancel:'Отмена',rcptBtn:'Чек',up:'▲ Вверх',down:'▼ Далее',
   auth:'Код авт.',cancelled:'Операция отменена',
   refund:'ВОЗВРАТ',refundNA:'Возврат недоступен',refund2:'Обратитесь в банк-эквайер',
   rcpt:'КАССОВЫЙ ЧЕК',noOps:'Операций нет',noOps2:'Смена пока пустая',rOk:'ОДОБРЕНО',rBad:'ОТКАЗ',card:'Карта Мир / Visa',reason:'Причина',
@@ -467,20 +484,25 @@ var ICON_WARN='<svg width="50" height="50" viewBox="0 0 40 40"><circle cx="20" c
 var ICON_CARD_TAP='<svg class="tap-art" viewBox="0 0 72 46"><rect x="4" y="8" width="40" height="28" rx="5" fill="#1e293b" stroke="currentColor" stroke-width="2"/><rect x="10" y="16" width="10" height="8" rx="1.5" fill="#fbbf24"/><line x1="10" y1="29" x2="26" y2="29" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M50 15 Q56 22 50 29" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M56 10 Q65 22 56 34" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M62 5 Q74 22 62 39" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>';
 var VISA_HTML='<div class="visa"><div class="vt">Visa</div><svg class="vc" viewBox="0 0 76 76"><circle cx="38" cy="38" r="36" fill="#000"/><polyline points="21,39 33,51 56,26" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>';
 
-function touchPadHTML(okLabel){
-  var rows=[['1','2','3'],['4','5','6'],['7','8','9'],['✕','0','←']];
-  var h='<div class="tpad">';
-  for(var r=0;r<4;r++){
-    h+='<div class="trow">';
-    for(var c=0;c<3;c++){
-      var k=rows[r][c];
-      if(k==='✕')h+='<button class="tkey act" data-act="cancel">✕</button>';
-      else if(k==='←')h+='<button class="tkey act" data-act="clear">←</button>';
-      else h+='<button class="tkey" data-digit="'+k+'">'+k+'</button>';
+function touchPadHTML(okLabel,t){
+  var toggleText=kbVisible?t.hideKb:t.showKb;
+  var h='<div class="kb-bar"><button class="kb-toggle" data-act="toggle-kb">'+toggleText+'</button></div>';
+  h+='<div class="ok-wrap"><button class="ok-btn" data-act="enter">'+okLabel+'</button></div>';
+  if(kbVisible){
+    var rows=[['1','2','3'],['4','5','6'],['7','8','9'],['✕','0','←']];
+    h+='<div class="tpad" style="margin-top:7px">';
+    for(var r=0;r<4;r++){
+      h+='<div class="trow">';
+      for(var c=0;c<3;c++){
+        var k=rows[r][c];
+        if(k==='✕')h+='<button class="tkey cancel-k" data-act="cancel">✕</button>';
+        else if(k==='←')h+='<button class="tkey act" data-act="clear">←</button>';
+        else h+='<button class="tkey" data-digit="'+k+'">'+k+'</button>';
+      }
+      h+='</div>';
     }
     h+='</div>';
   }
-  h+='<button class="tkey ok-btn" data-act="enter">'+okLabel+'</button></div>';
   return h;
 }
 
@@ -508,8 +530,7 @@ function render(){
       break;
 
     case 'AMOUNT':
-      b='<div class="ttl">'+t.pay+'</div><div class="lab">'+t.enterAmt+'</div><div class="amt" id="amt">'+fmt(cents)+' '+cSym+'</div>'+touchPadHTML(t.next);
-      nav='<button class="nbtn" data-act="menu">'+t.toMenu+'</button><button class="nbtn" data-act="rcpt">'+t.rcptBtn+'</button>';
+      b='<div class="ttl">'+t.pay+'</div><div class="lab">'+t.enterAmt+'</div><div class="amt'+(kbVisible?'':' big')+'" id="amt">'+fmt(cents)+' '+cSym+'</div>'+touchPadHTML(t.next,t);
       break;
 
     case 'WAIT':
@@ -530,8 +551,7 @@ function render(){
 
     case 'PIN':
       var d='';for(var j=0;j<4;j++)d+='<i>'+(j<pin.length?'●':'')+'</i>';
-      b='<div class="ttl">'+t.pay+'</div>'+amtSm+'<div class="t2">'+t.enterPin+'</div><div class="pin" id="pin">'+d+'</div>'+touchPadHTML(t.confirm);
-      nav='<button class="nbtn" data-act="cancel">'+t.cancel+'</button>';
+      b='<div class="ttl">'+t.pay+'</div>'+amtSm+'<div class="t2">'+t.enterPin+'</div><div class="pin'+(kbVisible?'':' big')+'" id="pin">'+d+'</div>'+touchPadHTML(t.confirm,t);
       break;
 
     case 'PROCESS':
@@ -587,7 +607,7 @@ setInterval(function(){var e=lcd.querySelector('.clk,.hc');if(e)e.textContent=hh
 
 /* ---------- Переходы между состояниями ---------- */
 function go(s){
-  clearTimeout(timer);state=s;render();
+  clearTimeout(timer);state=s;if(s==='AMOUNT'||s==='PIN')kbVisible=true;render();
   var tm={
     BOOT:function(){beep(880,.07,0,'sine');beep(1320,.07,.14,'sine');beep(1760,.11,.28,'sine');timer=setTimeout(toMenu,2200);},
     WAIT:function(){beep(1200,.05);timer=setTimeout(function(){go('CONNECT');},3000);},
@@ -672,6 +692,7 @@ function handleInput(digit,act,idx){
     return;
   }
 
+  if(act==='toggle-kb'){kbVisible=!kbVisible;render();return;}
   if(act==='menu'){toMenu();return;}
   if(act==='done'){done();return;}
   if(act==='rcpt'){showTx();return;}
@@ -737,14 +758,16 @@ document.addEventListener('keydown',function(e){
   else if(e.key==='Backspace'){handleInput(null,'clear',null);e.preventDefault();}
 });
 
-/* ---------- Масштаб под iPhone 4s (320x480) и 3D-переворот ---------- */
+/* ---------- Масштаб под iPhone 4S с учётом панелей Safari ---------- */
 function fit(){
-  var w=window.innerWidth,h=window.innerHeight,s=Math.min(w/320,h/480);
+  var w=document.documentElement.clientWidth||window.innerWidth;
+  var h=document.documentElement.clientHeight||window.innerHeight;
+  var s=Math.min(w/320,h/466);
   if(s>2.2)s=2.2;
   var tr='scale('+s+')';
   stage.style.webkitTransform=tr;stage.style.transform=tr;
   stage.style.left=Math.max(0,(w-320*s)/2)+'px';
-  stage.style.top=Math.max(0,(h-480*s)/2)+'px';
+  stage.style.top=Math.max(0,(h-466*s)/2)+'px';
 }
 window.addEventListener('resize',fit);
 window.addEventListener('orientationchange',function(){setTimeout(fit,200);});
